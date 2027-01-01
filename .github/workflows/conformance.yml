@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '25.9.0'
+      - run: node --test harness/compare.test.mjs
       - name: Install isolated dependencies
         run: |
           for arm in playwright-upstream thimorrow-bloodwright raihankhan-bloodwright; do

@@ -1,5 +1,5 @@
 {
-  "manifestVersion": "1.0.0",
+  "manifestVersion": "1.1.0",
   "generatedFor": "https://github.com/raihankhan-rk/bloodwright/issues/69",
   "scope": "minimal-representative-poc",
   "upstreamPlaywright": {
@@ -283,12 +283,75 @@
       "expectedOutcome": "passed"
     },
     {
+      "id": "page/page-check::CH-002",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
+      "stageSpec": "tests/page/page-check.spec.ts",
+      "title": "CH-002 should not check the checked box",
+      "expectedOutcome": "passed"
+    },
+    {
       "id": "page/page-check::CH-003",
       "suite": "page",
       "category": "checkbox",
       "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
       "stageSpec": "tests/page/page-check.spec.ts",
       "title": "CH-003 should uncheck the box",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/page-check::CH-004",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
+      "stageSpec": "tests/page/page-check.spec.ts",
+      "title": "CH-004 should not uncheck the unchecked box",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/page-check::CH-005",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
+      "stageSpec": "tests/page/page-check.spec.ts",
+      "title": "CH-005 should check radio",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/page-check::CH-006",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
+      "stageSpec": "tests/page/page-check.spec.ts",
+      "title": "CH-006 should check radio by aria role",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/page-check::CH-007",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
+      "stageSpec": "tests/page/page-check.spec.ts",
+      "title": "CH-007 should uncheck radio by aria role",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/page-check::CH-008",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
+      "stageSpec": "tests/page/page-check.spec.ts",
+      "title": "CH-008 should check the box by aria role",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/page-check::CH-009",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
+      "stageSpec": "tests/page/page-check.spec.ts",
+      "title": "CH-009 should uncheck the box by aria role",
       "expectedOutcome": "passed"
     },
     {

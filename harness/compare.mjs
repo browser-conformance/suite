@@ -24,7 +24,7 @@ export function evaluateControlCheck(armData) {
     passingControlPassed &&
     failingControlFailed &&
     skippedControlSkipped &&
-    nonZeroExitCode;
+    controlSuite?.exitCode === 1;
 
   const parts = [
     `CTRL-001=${passCase?.outcome ?? 'missing'}`,
