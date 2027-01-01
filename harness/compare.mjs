@@ -77,7 +77,7 @@ export function buildComparison(manifest, armsMap, referenceArm = 'playwright-up
       const entry = armsMap[armId].cases[specCase.id];
       const outcome = entry?.outcome ?? 'missing';
       outcomes[armId] = outcome;
-      const matches = refOutcome !== 'missing' && outcome !== 'missing' && outcome === refOutcome;
+      const matches = refOutcome === specCase.expectedOutcome && refOutcome !== 'missing' && outcome !== 'missing' && outcome === refOutcome;
       matchesReference[armId] = matches;
 
       byArm[armId].counts[outcome]++;
@@ -140,7 +140,7 @@ export function renderMarkdownReport(summary) {
   lines.push('## Arm Summary (Minimal PoC Subset — Not Universal Parity)');
   lines.push('');
   lines.push(
-    '| Arm | Release / Commit | Upstream Matched Ref | Passed | Failed | Timed Out | Skipped | Unsupported | Missing | Control Check |',
+    '| Arm | Release / Commit | Matched valid reference | Passed | Failed | Timed Out | Skipped | Unsupported | Missing | Control Check |',
   );
   lines.push('| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |');
 

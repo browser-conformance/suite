@@ -1,8 +1,19 @@
-# Shared Playwright Conformance Harness
+# Browser Conformance
 
-Independent prototype for a shared, reproducible Playwright conformance harness following [raihankhan-rk/bloodwright#69](https://github.com/raihankhan-rk/bloodwright/issues/69).
+[![Conformance](https://github.com/browser-conformance/suite/actions/workflows/conformance.yml/badge.svg)](https://github.com/browser-conformance/suite/actions/workflows/conformance.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-Both Bloodwright architectures remain separate. Neither original repository is modified.
+Run the same Playwright tests against three runners and see exactly which cases pass, fail or require an unsupported API. The reference is Playwright 1.66.1. The candidates are two independent Bloodwright implementations, one native and one using direct CDP.
+
+[Run locally](#reproducible-commands) · [CI results](https://github.com/browser-conformance/suite/actions/workflows/conformance.yml) · [Browser coverage and roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+
+## Read a result
+
+Each Linux and macOS job lists the outcome of every case in its summary. Download the corresponding JSON artifact within 30 days for the commit, versions and case IDs. The same workflow runs on published releases. Raw logs stay on the machine that ran the suite.
+
+A valid run needs a passing reference, complete reporting and three controls per adapter. A green check can still include candidate failures. Matches count only when the reference meets the expected outcome. This small sample does not establish full compatibility.
+
+On Ubuntu runners that restrict user namespaces, CI grants namespace creation to the pinned Chromium executable for the lifetime of the job. The browser sandbox stays enabled. Update the profile path when changing the browser revision.
 
 ## Pinned Inputs (`manifest.json`)
 
