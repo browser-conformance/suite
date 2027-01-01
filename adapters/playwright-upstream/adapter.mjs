@@ -113,7 +113,7 @@ export const test = base.extend({
           launchOptions: {
             executablePath: ${JSON.stringify(chromium.executablePath)},
             args: ${JSON.stringify(execution.chromium.sharedArgs)},
-            chromiumSandbox: true,
+            ${chromium.name ? '' : 'chromiumSandbox: true,'}
           },
         },
       };\\n\`, 'utf8');
@@ -157,13 +157,13 @@ function makeSuiteConfigSource({ testDir, reportPath, chromium, execution }) {
   timeout: ${execution.timeoutMs},
   reporter: [['list'], ['json', { outputFile: ${JSON.stringify(reportPath)} }]],
   use: {
-    browserName: 'chromium',
+    browserName: ${JSON.stringify(chromium.name ?? 'chromium')},
     headless: ${execution.chromium.headless},
     viewport: ${JSON.stringify(execution.chromium.viewport)},
     launchOptions: {
       executablePath: ${JSON.stringify(chromium.executablePath)},
       args: ${JSON.stringify(execution.chromium.sharedArgs)},
-      chromiumSandbox: ${execution.chromium.chromiumSandbox},
+      ${chromium.name ? '' : 'chromiumSandbox: true,'}
     },
   },
 };
