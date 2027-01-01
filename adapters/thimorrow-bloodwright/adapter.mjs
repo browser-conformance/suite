@@ -266,7 +266,7 @@ export async function runArm({ manifest, chromium, fixtureServer, rawDir, outDir
 
   return {
     chromiumFlagNotes:
-      'Thimorrow/bloodwright v0.1.4 native Blood Chromium driver flags + sharedArgs (--mute-audio); chromiumSandbox: true.',
+      'Thimorrow/bloodwright v0.2.0 native Blood Chromium driver flags + sharedArgs (--mute-audio); chromiumSandbox: true.',
     suites,
     cases,
   };

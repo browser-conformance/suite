@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "bloodwright": "0.1.4"
+    "bloodwright": "0.2.0"
   }
 }
