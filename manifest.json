@@ -35,17 +35,17 @@
       "engineNotes": "Reference implementation via @playwright/test CLI."
     },
     "thimorrow-bloodwright": {
-      "label": "Thimorrow/bloodwright v0.1.4",
+      "label": "Thimorrow/bloodwright v0.2.0",
       "role": "candidate",
       "repository": "https://github.com/Thimorrow/bloodwright",
-      "releaseTag": "v0.1.4",
-      "commit": "82facf3cb0e03ee6af9fee0bbfafe67f76e606fc",
+      "releaseTag": "v0.2.0",
+      "commit": "b9b3926f019852910abf86991358174a0ca494db",
       "license": "Apache-2.0",
       "npmPackage": "bloodwright",
-      "npmVersion": "0.1.4",
-      "npmIntegrity": "sha512-oJoIr4+Zs5pzjqJ10RxIgJUvtRhJFx6WNJZ6+xCygABsA4CyyZKqsIC0dpkpPvCVF52QaNiJnyh6YcFVurStww==",
+      "npmVersion": "0.2.0",
+      "npmIntegrity": "sha512-cRB5ahrwgRxkFZKU7qI/jlVMfmrj8r2stu86w6yfb88Anw/Yy/NQGxVS/OdsxJoEhgRDCoubisiR3Il4rimOCw==",
       "adapter": "adapters/thimorrow-bloodwright/adapter.mjs",
-      "engineNotes": "Native Blood driver and test runner (v0.1.4 release tarball/npm)."
+      "engineNotes": "Native Blood driver and test runner (v0.2.0 release tarball/npm)."
     },
     "raihankhan-bloodwright": {
       "label": "raihankhan-rk/bloodwright v0.4.0 (direct-CDP runner)",

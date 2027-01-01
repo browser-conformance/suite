@@ -20,7 +20,7 @@ On Ubuntu runners that restrict user namespaces, CI grants namespace creation to
 | Arm / Source | Repository | Release / Tag | Exact Commit | npm Package | License |
 | --- | --- | --- | --- | --- | --- |
 | Reference (`playwright-upstream`) | `microsoft/playwright` | `v1.66.1` | `4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd` | `@playwright/test@1.66.1`, `playwright@1.66.1` | Apache-2.0 |
-| Candidate (`thimorrow-bloodwright`) | `Thimorrow/bloodwright` | `v0.1.4` | `82facf3cb0e03ee6af9fee0bbfafe67f76e606fc` | `bloodwright@0.1.4` | Apache-2.0 |
+| Candidate (`thimorrow-bloodwright`) | `Thimorrow/bloodwright` | `v0.2.0` | `b9b3926f019852910abf86991358174a0ca494db` | `bloodwright@0.2.0` | Apache-2.0 |
 | Candidate (`raihankhan-bloodwright`) | `raihankhan-rk/bloodwright` | `v0.4.0` | `a483bcb91111f39d9b1566262454bfecdcb04f8c` | `bloodwright-core@0.4.0` | Apache-2.0 |
 
 Every upstream Playwright file in `upstream/playwright/` is stored byte-for-byte unchanged from `4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd` and checked against its SHA-256 hash in `manifest.json` before every run.
