@@ -75,12 +75,12 @@ All arms run under the same contract defined in `manifest.json`:
 - **No edits to upstream test bodies:** each arm runs through its own isolated adapter in `adapters/<arm>/`, staging SHA-256-verified copies of the unchanged upstream specs alongside that arm's fixture bridge (`pageTest.js` / `playwright-test-fixtures.js`).
 - **Raw logs preserved:** every arm and suite saves per-suite stdout, stderr and exit code files, JSON report (when supported by the arm), and nested `inline-runs/` logs under `results/<run>/raw/<arm>/`.
 
-## Case Selection (22 Cases Total)
+## Case Selection (29 Cases Total)
 
-- **`page` (14 unchanged upstream cases):**
+- **`page` (21 unchanged upstream cases):**
   - `tests/page/locator-click.spec.ts`: `LO-052`, `LO-054`, `LO-055`
   - `tests/page/locator-misc-1.spec.ts`: `LO-127`, `LO-129`, `LO-131`, `LO-132`, `LO-133`, `LO-134`, `LO-137`, `LO-138`
-  - `tests/page/page-check.spec.ts`: `CH-001`, `CH-003`, `CH-010`
+  - `tests/page/page-check.spec.ts`: `CH-001` through `CH-010`
 - **`runner` (5 unchanged upstream cases):**
   - `tests/playwright-test/basic.spec.ts`: `should succeed`, `should fail`, `should timeout`, `should respect nested skip`, `should respect excluded tests`
 - **`control` (3 synthetic control cases in `controls/deliberate-fail.spec.ts`):**
@@ -109,7 +109,7 @@ Each test case records both `rawStatus` (as reported by the arm) and normalized 
 
 ## Limitations & Non-Claims
 
-- **Not universal parity:** 19 unchanged upstream cases are a minimal PoC slice covering basic locators, actions, checkboxes, and test-runner behavior. Passing this slice does not imply full Playwright API, multi-browser, tracing, network, or selector parity.
+- **Not universal parity:** 26 unchanged upstream cases are a minimal PoC slice covering basic locators, actions, checkboxes, and test-runner behavior. Passing this slice does not imply full Playwright API, multi-browser, tracing, network, or selector parity.
 - **Engine-managed default Chromium flags:** all three arms receive the exact same Chromium binary, `headless: true`, `chromiumSandbox: true`, and shared args `["--mute-audio"]`, and `bloodwright-core` runs with `lowMemory: false` so its automation switches match Playwright closely. Each engine still injects its own managed transport/profile flags (such as `--remote-debugging-pipe`, `--user-data-dir`, or internal headless switches), documented per arm in `chromiumFlagNotes`.
 - **`raihankhan-bloodwright` arm scope:** this PoC tests `bloodwright-core@0.4.0`'s lightweight driver-free direct-CDP runner (`bloodwright-core/runner`), matching the default architecture described in issue #69. It does not test `bloodwright-core/test` (which delegates to `@playwright/test`), though that could be added later as a separate clearly labeled arm.
 - **Static skip reporting in `bloodwright-core@0.4.0`:** `bloodwright-core/runner` counts static `test.skip('title', fn)` in its summary (`N skipped`) without printing individual skipped test titles. The adapter only maps an unprinted static-skip case when the suite summary's `skipped` count matches the exact number of expected static skips, and records this in `skipInference`.
