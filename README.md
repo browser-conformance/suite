@@ -119,3 +119,5 @@ Each test case records both `rawStatus` (as reported by the arm) and normalized 
 
 - Harness code: Apache-2.0 (`LICENSE`).
 - Upstream attribution and third-party notices: `NOTICE`, `upstream/playwright/LICENSE`, and `upstream/playwright/NOTICE`.
+
+[Upstream inventory and adapter guide](CONTRIBUTING.md#find-more-cases)
