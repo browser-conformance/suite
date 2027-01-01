@@ -1,3 +1,4 @@
+import { channel } from 'node:diagnostics_channel';
 import { execFileSync, spawn } from 'node:child_process';
 import { accessSync, constants, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -78,6 +79,7 @@ export function runProcess(command, args, { cwd, env, timeoutMs = 120000 } = {})
       stdio: ['ignore', 'pipe', 'pipe'],
     });
 
+    channel('suite.runner').publish(child);
     const stdoutChunks = [];
     const stderrChunks = [];
     let killedByTimeout = false;
