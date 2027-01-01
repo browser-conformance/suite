@@ -108,6 +108,7 @@ export const test = base.extend({
         timeout: \${timeoutMs},
         reporter: [['list'], ['json', { outputFile: \${JSON.stringify(reportPath)} }]],
         use: {
+          browserName: ${JSON.stringify(chromium.name ?? "chromium")},
           headless: true,
           viewport: ${JSON.stringify(execution.chromium.viewport)},
           launchOptions: {
