@@ -1,0 +1,9 @@
+{
+  "name": "conformance-adapter-playwright-upstream",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@playwright/test": "1.66.1",
+    "playwright": "1.66.1"
+  }
+}

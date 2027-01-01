@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bloodwright-conformance.local/schema/results.schema.json",
+  "title": "Shared Playwright Conformance Results",
+  "description": "Normalized per-arm and per-case conformance output produced by the shared Playwright conformance harness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "manifestVersion",
+    "host",
+    "upstreamPlaywright",
+    "execution",
+    "arms",
+    "cases",
+    "comparison"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "manifestVersion": {
+      "type": "string"
+    },
+    "host": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "arch", "nodeVersion"],
+      "properties": {
+        "platform": { "type": "string" },
+        "arch": { "type": "string" },
+        "nodeVersion": { "type": "string" }
+      }
+    },
+    "upstreamPlaywright": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "version", "tag", "commit", "license", "verifiedFileCount"],
+      "properties": {
+        "repository": { "type": "string" },
+        "version": { "type": "string" },
+        "tag": { "type": "string" },
+        "commit": { "type": "string", "minLength": 40, "maxLength": 40 },
+        "license": { "type": "string" },
+        "verifiedFileCount": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chromiumExecutable",
+        "chromiumVersion",
+        "chromiumSandbox",
+        "headless",
+        "sharedArgs",
+        "viewport",
+        "workers",
+        "timeoutMs",
+        "retries"
+      ],
+      "properties": {
+        "chromiumExecutable": { "type": "string", "minLength": 1 },
+        "chromiumVersion": { "type": "string", "minLength": 1 },
+        "chromiumSandbox": { "type": "boolean", "const": true },
+        "headless": { "type": "boolean", "const": true },
+        "sharedArgs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "viewport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "workers": { "type": "integer", "minimum": 1 },
+        "timeoutMs": { "type": "integer", "minimum": 100 },
+        "retries": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "arms": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/armResult"
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/caseComparison"
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["referenceArm", "totalCases", "upstreamCases", "controlCases", "byArm"],
+      "properties": {
+        "referenceArm": { "type": "string" },
+        "totalCases": { "type": "integer", "minimum": 1 },
+        "upstreamCases": { "type": "integer", "minimum": 0 },
+        "controlCases": { "type": "integer", "minimum": 0 },
+        "byArm": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/armSummary"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "outcome": {
+      "type": "string",
+      "enum": ["passed", "failed", "skipped", "timedOut", "unsupported", "missing"]
+    },
+    "rawStatus": {
+      "type": "string",
+      "enum": ["passed", "failed", "skipped", "timedOut", "missing"]
+    },
+    "suiteRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "suite",
+        "command",
+        "exitCode",
+        "expectedExitCode",
+        "exitCodeMatched",
+        "durationMs",
+        "stdoutPath",
+        "stderrPath"
+      ],
+      "properties": {
+        "suite": { "type": "string" },
+        "command": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "exitCode": { "type": ["integer", "null"] },
+        "expectedExitCode": { "type": "integer" },
+        "exitCodeMatched": { "type": "boolean" },
+        "durationMs": { "type": "integer", "minimum": 0 },
+        "stdoutPath": { "type": "string" },
+        "stderrPath": { "type": "string" },
+        "reportPath": { "type": ["string", "null"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "caseResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "rawStatus", "durationMs"],
+      "properties": {
+        "outcome": { "$ref": "#/$defs/outcome" },
+        "rawStatus": { "$ref": "#/$defs/rawStatus" },
+        "durationMs": { "type": ["integer", "null"], "minimum": 0 },
+        "error": { "type": ["string", "null"] },
+        "unsupportedReason": { "type": ["string", "null"] },
+        "skipInference": { "type": ["string", "null"] }
+      }
+    },
+    "armResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "role",
+        "repository",
+        "releaseTag",
+        "commit",
+        "license",
+        "npmPackage",
+        "npmVersion",
+        "installedVersion",
+        "engineNotes",
+        "chromiumFlagNotes",
+        "suites",
+        "controlCheck",
+        "cases"
+      ],
+      "properties": {
+        "label": { "type": "string" },
+        "role": { "type": "string", "enum": ["reference", "candidate"] },
+        "repository": { "type": "string" },
+        "releaseTag": { "type": "string" },
+        "commit": { "type": "string", "minLength": 40, "maxLength": 40 },
+        "license": { "type": "string" },
+        "npmPackage": { "type": "string" },
+        "npmVersion": { "type": "string" },
+        "installedVersion": { "type": "string" },
+        "engineNotes": { "type": "string" },
+        "chromiumFlagNotes": { "type": "string" },
+        "suites": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/suiteRun" }
+        },
+        "controlCheck": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ok",
+            "passingControlPassed",
+            "failingControlFailed",
+            "skippedControlSkipped",
+            "nonZeroExitCode",
+            "details"
+          ],
+          "properties": {
+            "ok": { "type": "boolean" },
+            "passingControlPassed": { "type": "boolean" },
+            "failingControlFailed": { "type": "boolean" },
+            "skippedControlSkipped": { "type": "boolean" },
+            "nonZeroExitCode": { "type": "boolean" },
+            "details": { "type": "string" }
+          }
+        },
+        "cases": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/caseResult" }
+        }
+      }
+    },
+    "caseComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "suite", "category", "specFile", "title", "expectedOutcome", "outcomes", "matchesReference"],
+      "properties": {
+        "id": { "type": "string" },
+        "suite": { "type": "string" },
+        "category": { "type": "string" },
+        "specFile": { "type": "string" },
+        "title": { "type": "string" },
+        "expectedOutcome": { "$ref": "#/$defs/outcome" },
+        "outcomes": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/outcome" }
+        },
+        "matchesReference": {
+          "type": "object",
+          "additionalProperties": { "type": "boolean" }
+        }
+      }
+    },
+    "armSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upstreamTotal",
+        "upstreamMatchedReference",
+        "counts",
+        "upstreamCounts",
+        "controlOk"
+      ],
+      "properties": {
+        "upstreamTotal": { "type": "integer", "minimum": 0 },
+        "upstreamMatchedReference": { "type": "integer", "minimum": 0 },
+        "counts": { "$ref": "#/$defs/outcomeCounts" },
+        "upstreamCounts": { "$ref": "#/$defs/outcomeCounts" },
+        "controlOk": { "type": "boolean" }
+      }
+    },
+    "outcomeCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "failed", "skipped", "timedOut", "unsupported", "missing"],
+      "properties": {
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "skipped": { "type": "integer", "minimum": 0 },
+        "timedOut": { "type": "integer", "minimum": 0 },
+        "unsupported": { "type": "integer", "minimum": 0 },
+        "missing": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

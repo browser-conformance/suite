@@ -1,0 +1,28 @@
+Shared Playwright Conformance Harness (Local PoC)
+Copyright 2026 Contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This workspace references and includes unchanged upstream test files and synthetic
+local HTML test assets from Microsoft Playwright 1.66.1
+(https://github.com/microsoft/playwright, commit 4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd),
+licensed under the Apache License, Version 2.0. Its LICENSE and NOTICE files are
+preserved verbatim in upstream/playwright/LICENSE and upstream/playwright/NOTICE:
+
+  Playwright
+  Copyright (c) Microsoft Corporation
+
+  This software contains code derived from the Puppeteer project
+  (https://github.com/puppeteer/puppeteer), available under the Apache 2.0
+  license (https://github.com/puppeteer/puppeteer/blob/master/LICENSE).
+
+This harness also executes pinned public releases of two independent Apache-2.0
+licensed projects via isolated adapters without modifying either repository:
+
+  1. Thimorrow/bloodwright (v0.1.4, npm: bloodwright@0.1.4)
+     https://github.com/Thimorrow/bloodwright
+     Copyright 2026 Thimorrow and contributors — Apache License, Version 2.0
+
+  2. raihankhan-rk/bloodwright (v0.4.0, npm: bloodwright-core@0.4.0)
+     https://github.com/raihankhan-rk/bloodwright
+     Copyright Raihan Khan and contributors — Apache License, Version 2.0

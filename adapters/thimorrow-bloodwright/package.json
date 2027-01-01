@@ -1,0 +1,8 @@
+{
+  "name": "conformance-adapter-thimorrow-bloodwright",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "bloodwright": "0.1.4"
+  }
+}

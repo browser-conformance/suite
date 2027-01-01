@@ -1,0 +1,38 @@
+name: Conformance
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '25.9.0'
+      - name: Install isolated dependencies
+        run: |
+          for arm in playwright-upstream thimorrow-bloodwright raihankhan-bloodwright; do
+            npm --prefix "adapters/$arm" ci --ignore-scripts --no-audit --no-fund
+          done
+          npm run verify-pins
+      - name: Install the reference browser
+        run: adapters/playwright-upstream/node_modules/.bin/playwright install chromium
+      - run: npm run conformance
+      - run: npm run validate-results
+      - name: Publish outcome counts only
+        if: always()
+        shell: bash
+        run: |
+          if [ -f results/latest/summary.md ]; then
+            sed -n '/^## Arm Summary/,/^## Suite Exit Codes/{ /^## Suite Exit Codes/d; p; }' results/latest/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi

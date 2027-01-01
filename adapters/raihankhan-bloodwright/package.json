@@ -1,0 +1,8 @@
+{
+  "name": "conformance-adapter-raihankhan-bloodwright",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "bloodwright-core": "0.4.0"
+  }
+}
