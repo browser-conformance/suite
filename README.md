@@ -119,3 +119,7 @@ Each test case records both `rawStatus` (as reported by the arm) and normalized 
 
 - Harness code: Apache-2.0 (`LICENSE`).
 - Upstream attribution and third-party notices: `NOTICE`, `upstream/playwright/LICENSE`, and `upstream/playwright/NOTICE`.
+
+## Runner performance
+
+[Linux benchmark and methodology](bench/README.md) · Seven fixed browser cases, one warm-up and three rotating rounds.
