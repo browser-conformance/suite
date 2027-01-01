@@ -1,0 +1,16 @@
+{
+  "name": "bloodwright-playwright-conformance-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent local proof-of-concept shared Playwright conformance harness comparing upstream Playwright 1.66.1, Thimorrow/bloodwright, and raihankhan-rk/bloodwright.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "verify-pins": "node harness/verify-pins.mjs",
+    "conformance": "node harness/run.mjs",
+    "validate-results": "node harness/validate-schema.mjs results/latest/summary.json"
+  }
+}

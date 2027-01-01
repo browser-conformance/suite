@@ -1,0 +1,376 @@
+{
+  "manifestVersion": "1.0.0",
+  "generatedFor": "https://github.com/raihankhan-rk/bloodwright/issues/69",
+  "scope": "minimal-representative-poc",
+  "upstreamPlaywright": {
+    "repository": "https://github.com/microsoft/playwright",
+    "version": "1.66.1",
+    "tag": "v1.66.1",
+    "commit": "4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd",
+    "commitDate": "2026-12-17T23:40:00Z",
+    "license": "Apache-2.0",
+    "npmPackages": {
+      "@playwright/test": {
+        "version": "1.66.1",
+        "integrity": "sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA=="
+      },
+      "playwright": {
+        "version": "1.66.1",
+        "integrity": "sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw=="
+      }
+    }
+  },
+  "arms": {
+    "playwright-upstream": {
+      "label": "Upstream Playwright 1.66.1",
+      "role": "reference",
+      "repository": "https://github.com/microsoft/playwright",
+      "releaseTag": "v1.66.1",
+      "commit": "4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd",
+      "license": "Apache-2.0",
+      "npmPackage": "@playwright/test",
+      "npmVersion": "1.66.1",
+      "npmIntegrity": "sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==",
+      "adapter": "adapters/playwright-upstream/adapter.mjs",
+      "engineNotes": "Reference implementation via @playwright/test CLI."
+    },
+    "thimorrow-bloodwright": {
+      "label": "Thimorrow/bloodwright v0.1.4",
+      "role": "candidate",
+      "repository": "https://github.com/Thimorrow/bloodwright",
+      "releaseTag": "v0.1.4",
+      "commit": "82facf3cb0e03ee6af9fee0bbfafe67f76e606fc",
+      "license": "Apache-2.0",
+      "npmPackage": "bloodwright",
+      "npmVersion": "0.1.4",
+      "npmIntegrity": "sha512-oJoIr4+Zs5pzjqJ10RxIgJUvtRhJFx6WNJZ6+xCygABsA4CyyZKqsIC0dpkpPvCVF52QaNiJnyh6YcFVurStww==",
+      "adapter": "adapters/thimorrow-bloodwright/adapter.mjs",
+      "engineNotes": "Native Blood driver and test runner (v0.1.4 release tarball/npm)."
+    },
+    "raihankhan-bloodwright": {
+      "label": "raihankhan-rk/bloodwright v0.4.0 (direct-CDP runner)",
+      "role": "candidate",
+      "repository": "https://github.com/raihankhan-rk/bloodwright",
+      "releaseTag": "v0.4.0",
+      "commit": "a483bcb91111f39d9b1566262454bfecdcb04f8c",
+      "license": "Apache-2.0",
+      "npmPackage": "bloodwright-core",
+      "npmVersion": "0.4.0",
+      "npmIntegrity": "sha512-xyTBV72b7iDOGY3bf5Zf2I5bS4JdZfWkajPmnzQRfG3lJjS56X0x/1HwLVX9bhppGKsRtjELBPjXwPc716GfSw==",
+      "adapter": "adapters/raihankhan-bloodwright/adapter.mjs",
+      "engineNotes": "Lightweight driver-free direct-CDP runner (bloodwright-core/runner) without delegating to @playwright/test."
+    }
+  },
+  "execution": {
+    "chromium": {
+      "revision": "1260",
+      "expectedBrowserVersion": "161.0.8219.4",
+      "headless": true,
+      "chromiumSandbox": true,
+      "sharedArgs": [
+        "--mute-audio"
+      ],
+      "forbiddenArgs": [
+        "--no-sandbox",
+        "--disable-setuid-sandbox"
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "workers": 1,
+    "timeoutMs": 15000,
+    "retries": 0,
+    "fixtures": {
+      "host": "127.0.0.1",
+      "syntheticOnly": true
+    }
+  },
+  "upstreamFiles": [
+    {
+      "path": "upstream/playwright/LICENSE",
+      "upstreamPath": "LICENSE",
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    },
+    {
+      "path": "upstream/playwright/NOTICE",
+      "upstreamPath": "NOTICE",
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+    },
+    {
+      "path": "upstream/playwright/tests/page/locator-click.spec.ts",
+      "upstreamPath": "tests/page/locator-click.spec.ts",
+      "sha256": "917c2b33ac776412ee7f992953704302d04ccc4305bbd0ced38bae97b107122b"
+    },
+    {
+      "path": "upstream/playwright/tests/page/locator-misc-1.spec.ts",
+      "upstreamPath": "tests/page/locator-misc-1.spec.ts",
+      "sha256": "5edd49b661e963e70e46b0b6f4e5c6c1aeca4ff5622673f5a74ffb7d58372644"
+    },
+    {
+      "path": "upstream/playwright/tests/page/page-check.spec.ts",
+      "upstreamPath": "tests/page/page-check.spec.ts",
+      "sha256": "0a570d92a3927ffc266d17619306c8d8824bcb8691d6e088e7a1ada4b94067b3"
+    },
+    {
+      "path": "upstream/playwright/tests/playwright-test/basic.spec.ts",
+      "upstreamPath": "tests/playwright-test/basic.spec.ts",
+      "sha256": "121837646ab7255059582bc7ba2f5f5978e3455736fab66bca3665aabc6bb519"
+    },
+    {
+      "path": "upstream/playwright/tests/assets/empty.html",
+      "upstreamPath": "tests/assets/empty.html",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "upstream/playwright/tests/assets/file-to-upload.txt",
+      "upstreamPath": "tests/assets/file-to-upload.txt",
+      "sha256": "81f18c271fb97e5c08fe241bd47d262ad534ef10098a798dc34c0282a9aea907"
+    },
+    {
+      "path": "upstream/playwright/tests/assets/input/button.html",
+      "upstreamPath": "tests/assets/input/button.html",
+      "sha256": "1b5c46610700ecacd8c9167dd576a76c9751d9a827e5b70cb4e9ded5cc6add43"
+    },
+    {
+      "path": "upstream/playwright/tests/assets/input/mouse-helper.js",
+      "upstreamPath": "tests/assets/input/mouse-helper.js",
+      "sha256": "c645dfaa04cbde6ec361fc6b7a4cbf7d70f6b653500ae56321641f0a5eda3b91"
+    },
+    {
+      "path": "upstream/playwright/tests/assets/input/scrollable.html",
+      "upstreamPath": "tests/assets/input/scrollable.html",
+      "sha256": "11a5ec48fceec72e2bfdd9e1932b9be0f15e3133596fb416b260982bd0647fce"
+    },
+    {
+      "path": "upstream/playwright/tests/assets/input/textarea.html",
+      "upstreamPath": "tests/assets/input/textarea.html",
+      "sha256": "70036fc18d483e80d440bb12fc94134bfd231d677e582a2d7fc7eb5623f0c65c"
+    },
+    {
+      "path": "upstream/playwright/tests/assets/input/select.html",
+      "upstreamPath": "tests/assets/input/select.html",
+      "sha256": "3868e471c12eacbfc6f9ee09d99a1c6eb6ce0f8e57c870488df300434383384e"
+    },
+    {
+      "path": "upstream/playwright/tests/assets/input/fileupload.html",
+      "upstreamPath": "tests/assets/input/fileupload.html",
+      "sha256": "65c8c60118ef5383ecc94517dc671ac71906931933195ea959672fbfda1a6d80"
+    }
+  ],
+  "suites": {
+    "page": {
+      "description": "Unchanged upstream Playwright locator, action, and checkbox specs against synthetic local fixtures.",
+      "expectedExitCode": 0
+    },
+    "runner": {
+      "description": "Unchanged upstream Playwright test-runner behavior cases from tests/playwright-test/basic.spec.ts.",
+      "expectedExitCode": 0
+    },
+    "control": {
+      "description": "Ordinary synthetic control spec including a deliberate failing assertion and a skipped test.",
+      "expectedExitCode": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "page/locator-click::LO-052",
+      "suite": "page",
+      "category": "locator",
+      "specFile": "upstream/playwright/tests/page/locator-click.spec.ts",
+      "stageSpec": "tests/page/locator-click.spec.ts",
+      "title": "LO-052 should work @smoke",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/locator-click::LO-054",
+      "suite": "page",
+      "category": "action",
+      "specFile": "upstream/playwright/tests/page/locator-click.spec.ts",
+      "stageSpec": "tests/page/locator-click.spec.ts",
+      "title": "LO-054 should double click the button",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/locator-click::LO-055",
+      "suite": "page",
+      "category": "action",
+      "specFile": "upstream/playwright/tests/page/locator-click.spec.ts",
+      "stageSpec": "tests/page/locator-click.spec.ts",
+      "title": "LO-055 should click if the target element is removed in pointerup event",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/locator-misc-1::LO-127",
+      "suite": "page",
+      "category": "action",
+      "specFile": "upstream/playwright/tests/page/locator-misc-1.spec.ts",
+      "stageSpec": "tests/page/locator-misc-1.spec.ts",
+      "title": "LO-127 should hover @smoke",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/locator-misc-1::LO-129",
+      "suite": "page",
+      "category": "action",
+      "specFile": "upstream/playwright/tests/page/locator-misc-1.spec.ts",
+      "stageSpec": "tests/page/locator-misc-1.spec.ts",
+      "title": "LO-129 should fill input",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/locator-misc-1::LO-131",
+      "suite": "page",
+      "category": "action",
+      "specFile": "upstream/playwright/tests/page/locator-misc-1.spec.ts",
+      "stageSpec": "tests/page/locator-misc-1.spec.ts",
+      "title": "LO-131 should clear input",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/locator-misc-1::LO-132",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/locator-misc-1.spec.ts",
+      "stageSpec": "tests/page/locator-misc-1.spec.ts",
+      "title": "LO-132 should check the box",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/locator-misc-1::LO-133",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/locator-misc-1.spec.ts",
+      "stageSpec": "tests/page/locator-misc-1.spec.ts",
+      "title": "LO-133 should check the box using setChecked",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/locator-misc-1::LO-134",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/locator-misc-1.spec.ts",
+      "stageSpec": "tests/page/locator-misc-1.spec.ts",
+      "title": "LO-134 should uncheck the box",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/locator-misc-1::LO-137",
+      "suite": "page",
+      "category": "locator",
+      "specFile": "upstream/playwright/tests/page/locator-misc-1.spec.ts",
+      "stageSpec": "tests/page/locator-misc-1.spec.ts",
+      "title": "LO-137 focus should respect strictness",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/locator-misc-1::LO-138",
+      "suite": "page",
+      "category": "action",
+      "specFile": "upstream/playwright/tests/page/locator-misc-1.spec.ts",
+      "stageSpec": "tests/page/locator-misc-1.spec.ts",
+      "title": "LO-138 should dispatch click event via ElementHandles",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/page-check::CH-001",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
+      "stageSpec": "tests/page/page-check.spec.ts",
+      "title": "CH-001 should check the box @smoke",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/page-check::CH-003",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
+      "stageSpec": "tests/page/page-check.spec.ts",
+      "title": "CH-003 should uncheck the box",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "page/page-check::CH-010",
+      "suite": "page",
+      "category": "checkbox",
+      "specFile": "upstream/playwright/tests/page/page-check.spec.ts",
+      "stageSpec": "tests/page/page-check.spec.ts",
+      "title": "CH-010 should throw when not a checkbox",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "runner/basic::should succeed",
+      "suite": "runner",
+      "category": "test-runner",
+      "specFile": "upstream/playwright/tests/playwright-test/basic.spec.ts",
+      "stageSpec": "tests/playwright-test/basic.spec.ts",
+      "title": "should succeed",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "runner/basic::should fail",
+      "suite": "runner",
+      "category": "test-runner",
+      "specFile": "upstream/playwright/tests/playwright-test/basic.spec.ts",
+      "stageSpec": "tests/playwright-test/basic.spec.ts",
+      "title": "should fail",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "runner/basic::should timeout",
+      "suite": "runner",
+      "category": "test-runner",
+      "specFile": "upstream/playwright/tests/playwright-test/basic.spec.ts",
+      "stageSpec": "tests/playwright-test/basic.spec.ts",
+      "title": "should timeout",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "runner/basic::should respect nested skip",
+      "suite": "runner",
+      "category": "test-runner",
+      "specFile": "upstream/playwright/tests/playwright-test/basic.spec.ts",
+      "stageSpec": "tests/playwright-test/basic.spec.ts",
+      "title": "should respect nested skip",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "runner/basic::should respect excluded tests",
+      "suite": "runner",
+      "category": "test-runner",
+      "specFile": "upstream/playwright/tests/playwright-test/basic.spec.ts",
+      "stageSpec": "tests/playwright-test/basic.spec.ts",
+      "title": "should respect excluded tests",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "control/deliberate-fail::CTRL-001",
+      "suite": "control",
+      "category": "control",
+      "specFile": "controls/deliberate-fail.spec.ts",
+      "stageSpec": "controls/deliberate-fail.spec.ts",
+      "title": "CTRL-001 passing control",
+      "expectedOutcome": "passed"
+    },
+    {
+      "id": "control/deliberate-fail::CTRL-002",
+      "suite": "control",
+      "category": "control",
+      "specFile": "controls/deliberate-fail.spec.ts",
+      "stageSpec": "controls/deliberate-fail.spec.ts",
+      "title": "CTRL-002 deliberate failing assertion control",
+      "expectedOutcome": "failed"
+    },
+    {
+      "id": "control/deliberate-fail::CTRL-003",
+      "suite": "control",
+      "category": "control",
+      "specFile": "controls/deliberate-fail.spec.ts",
+      "stageSpec": "controls/deliberate-fail.spec.ts",
+      "title": "CTRL-003 skipped control",
+      "expectedOutcome": "skipped"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+name: Conformance
+on:
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '25.9.0'
+      - name: Install isolated dependencies
+        run: |
+          for arm in playwright-upstream thimorrow-bloodwright raihankhan-bloodwright; do
+            npm --prefix "adapters/$arm" ci --ignore-scripts --no-audit --no-fund
+          done
+          npm run verify-pins
+      - name: Install the reference browser
+        run: adapters/playwright-upstream/node_modules/.bin/playwright install chromium
+      - name: Enable Chromium sandbox namespaces for the pinned Linux executable
+        if: runner.os == 'Linux'
+        run: |
+          if [ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns 2>/dev/null || echo 0)" = 1 ]; then
+            sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile suite-chromium /home/runner/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome flags=(unconfined) {
+            userns,
+            include if exists <local/suite-chromium>
+          }
+          PROFILE
+          fi
+      - run: npm run conformance
+      - run: npm run validate-results
+      - name: Publish per-case outcomes
+        if: always() && hashFiles('results/latest/summary.json') != ''
+        run: node harness/ci-report.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('results/latest/public.json') != ''
+        with:
+          name: results-${{ matrix.os }}-${{ github.sha }}
+          path: results/latest/public.json
+          retention-days: 30
