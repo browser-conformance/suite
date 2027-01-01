@@ -15,7 +15,7 @@ The first review freezes the 19 upstream cases and three controls. Compare runs 
 | Engine | Playwright | Native Blood | Direct CDP |
 | --- | --- | --- | --- |
 | Chromium 1260 | Reference | Enabled | Enabled |
-| Firefox | Planned | Planned | Unavailable |
-| WebKit | Planned | Planned | Unavailable |
+| Firefox | Experimental | Experimental | Unavailable |
+| WebKit | Experimental | Experimental | Unavailable |
 
 A planned cell has no measured result. Each new engine needs an explicit executable, a version check, fixture review and its own control run. No fallback to another browser.

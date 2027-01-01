@@ -119,3 +119,15 @@ Each test case records both `rawStatus` (as reported by the arm) and normalized 
 
 - Harness code: Apache-2.0 (`LICENSE`).
 - Upstream attribution and third-party notices: `NOTICE`, `upstream/playwright/LICENSE`, and `upstream/playwright/NOTICE`.
+
+## Experimental Firefox and WebKit runs
+
+After installing adapter dependencies, run the following from the root on macOS 15.
+
+```sh
+adapters/playwright-upstream/node_modules/.bin/playwright install firefox webkit
+node harness/engines.mjs firefox
+node harness/engines.mjs webkit
+```
+
+These jobs compare the reference and native adapter only. A fourth synthetic control checks the user agent and viewport. Each engine has a separate results directory and engine.json. Check the valid field before interpreting differences. The direct-CDP implementation is outside this comparison.

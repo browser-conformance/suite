@@ -1,0 +1,39 @@
+name: Additional browsers
+on:
+  pull_request:
+    paths:
+      - 'adapters/**'
+      - 'controls/**'
+      - 'harness/**'
+      - 'manifest.json'
+      - '.github/workflows/engines.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '25.9.0'
+      - run: |
+          for arm in playwright-upstream thimorrow-bloodwright raihankhan-bloodwright; do
+            npm --prefix "adapters/$arm" ci --ignore-scripts --no-audit --no-fund
+          done
+          adapters/playwright-upstream/node_modules/.bin/playwright install ${{ matrix.engine }}
+          node harness/engines.mjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.engine }}-outcomes
+          path: results/*/engine.json
+          retention-days: 30
